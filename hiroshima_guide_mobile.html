@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="히로시마 여행">
+<meta name="theme-color" content="#0e1a14">
+<title>히로시마 여행 가이드</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1410;
+  --paper: #faf7f2;
+  --warm: #f0e8d8;
+  --accent: #c17f3e;
+  --accent2: #7a9e8e;
+  --muted: #8a7968;
+  --border: #e0d8cc;
+  --group: #3d6fa0;
+  --solo: #4a7a4a;
+  --new: #b06040;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Noto Sans KR',sans-serif; background:var(--paper); color:var(--ink); padding-bottom:env(safe-area-inset-bottom); }
+
+/* ── HERO ── */
+.hero {
+  background:linear-gradient(150deg,#0e1a14 0%,#1a2010 35%,#0d1520 100%);
+  min-height:100svh; display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  text-align:center; padding:3rem 1.5rem; position:relative; overflow:hidden;
+}
+.hero::after {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 60%, rgba(193,127,62,0.1) 0%, transparent 70%);
+}
+.hero-eyebrow {
+  font-size:11px; letter-spacing:4px; color:var(--accent);
+  border:1px solid rgba(193,127,62,0.35); padding:5px 16px;
+  border-radius:20px; display:inline-block; margin-bottom:2rem;
+  font-family:'Noto Serif KR',serif; position:relative; z-index:1;
+}
+.hero h1 {
+  font-family:'Noto Serif KR',serif;
+  font-size:clamp(2rem,8vw,3.8rem); font-weight:700;
+  color:#fff; line-height:1.2; margin-bottom:0.8rem; position:relative; z-index:1;
+}
+.hero h1 em { color:var(--accent); font-style:normal; }
+.hero-dates { font-size:13px; color:rgba(255,255,255,0.4); margin-bottom:1rem; letter-spacing:1px; position:relative; z-index:1; }
+
+/* D-Day 배지 */
+.dday-badge {
+  background:rgba(193,127,62,0.18); border:1px solid rgba(193,127,62,0.4);
+  border-radius:20px; padding:6px 18px; display:inline-block; margin-bottom:1.5rem;
+  position:relative; z-index:1;
+}
+.dday-badge .dday-num { font-family:'Noto Serif KR',serif; font-size:1.4rem; font-weight:700; color:var(--accent); }
+.dday-badge .dday-lbl { font-size:10px; color:rgba(255,255,255,0.5); letter-spacing:2px; margin-top:2px; }
+
+.hero-route {
+  display:flex; flex-wrap:wrap; gap:6px; justify-content:center;
+  margin-bottom:1.8rem; max-width:500px; position:relative; z-index:1;
+}
+.hero-route span {
+  font-size:11px; padding:4px 10px; border-radius:20px;
+  background:rgba(255,255,255,0.07); color:rgba(255,255,255,0.6);
+  border:1px solid rgba(255,255,255,0.1);
+}
+.hero-route span.hl { background:rgba(193,127,62,0.18); color:var(--accent); border-color:rgba(193,127,62,0.3); }
+.hero-budget {
+  background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1);
+  border-radius:16px; padding:1.2rem 2rem; display:inline-block;
+  position:relative; z-index:1;
+}
+.hero-budget .lbl { font-size:10px; color:rgba(255,255,255,0.4); letter-spacing:2px; margin-bottom:4px; }
+.hero-budget .amt { font-family:'Noto Serif KR',serif; font-size:1.8rem; color:#fff; font-weight:700; }
+.hero-budget .amt span { font-size:13px; color:rgba(255,255,255,0.4); font-weight:400; }
+.scroll-cue { position:absolute; bottom:2rem; font-size:11px; color:rgba(255,255,255,0.25); letter-spacing:2px; animation:bob 2s ease-in-out infinite; z-index:1; }
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+/* ── NAV ── */
+nav {
+  position:sticky; top:0; z-index:100;
+  background:rgba(250,247,242,0.96); backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:0.5rem 0.8rem; display:flex; gap:4px; overflow-x:auto;
+}
+nav::-webkit-scrollbar { display:none; }
+.nb {
+  flex-shrink:0; padding:7px 14px; border-radius:20px;
+  font-size:12px; font-weight:500; border:none; cursor:pointer;
+  background:transparent; color:var(--muted); transition:all 0.2s;
+  font-family:'Noto Sans KR',sans-serif; white-space:nowrap;
+}
+.nb.on,.nb:hover { background:var(--ink); color:#fff; }
+
+/* ── SECTIONS ── */
+.sec { display:none; padding:1.2rem 1rem 5rem; max-width:640px; margin:0 auto; }
+.sec.on { display:block; }
+.sec-title {
+  font-family:'Noto Serif KR',serif; font-size:1.3rem; font-weight:700;
+  color:var(--ink);
+  margin-bottom:1.2rem; padding-bottom:0.8rem;
+  border-bottom:1px solid var(--border); display:flex; align-items:center; gap:8px;
+}
+.sec-title .icon { font-size:1rem; }
+
+/* ── TIMELINE ── */
+.tl-card {
+  background:#fff; border:1px solid var(--border); border-radius:14px;
+  overflow:hidden; margin-bottom:1rem;
+}
+.tl-head {
+  padding:12px 14px; display:flex; align-items:center; gap:8px;
+  flex-wrap:wrap; border-bottom:1px solid var(--border);
+}
+.day-num {
+  font-size:11px; font-weight:600; padding:3px 10px; border-radius:20px; color:var(--ink);
+}
+.day-label { font-size:14px; font-weight:600; color:var(--ink); }
+.day-meta { font-size:11px; color:var(--muted); margin-left:auto; }
+.grp-tag { font-size:10px; padding:2px 8px; border-radius:20px; }
+.tag-group { background:#deeaf7; color:#1a4a7a; }
+.tag-solo { background:#daeeda; color:#1a5a1a; }
+.tag-new { background:#fdddd0; color:#7a2000; }
+.tag-gold { background:#fef3d0; color:#7a5000; }
+
+.slot { display:flex; align-items:stretch; }
+.tc { width:60px; min-width:60px; display:flex; flex-direction:column; align-items:center; padding:5px 0; }
+.tc .t { font-size:10px; color:#bbb; line-height:1; }
+.tc .line { flex:1; width:1px; background:#eee; }
+.dot { width:7px; height:7px; border-radius:50%; margin:3px 0; flex-shrink:0; }
+.cc { flex:1; padding:5px 14px 5px 2px; }
+.sn { font-size:13px; font-weight:600; color:var(--ink); }
+.sd { font-size:11px; color:var(--muted); margin-top:2px; line-height:1.5; }
+.tip { margin:0 14px 12px; padding:8px 12px; background:#f8f7f4; border-radius:8px; font-size:11px; color:#5a5040; line-height:1.6; }
+.hotel-row { margin:0 14px 12px; padding:8px 12px; background:#f0f5fb; border-radius:8px; font-size:12px; color:#2a3a5a; display:flex; align-items:center; gap:6px; }
+
+/* ── TRANSPORT ── */
+.tr-card { background:#fff; border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:10px; }
+.tr-route { display:flex; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap; }
+.tr-from,.tr-to { font-size:13px; font-weight:600; color:var(--ink); }
+.tr-arrow { font-size:12px; color:var(--muted); }
+.tr-badge { font-size:10px; padding:2px 8px; border-radius:20px; background:var(--warm); color:#7a4010; font-weight:500; }
+.tr-details { display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; }
+.tr-detail { background:#f8f7f4; border-radius:8px; padding:8px; text-align:center; }
+.tr-detail .lbl { font-size:10px; color:var(--muted); margin-bottom:2px; }
+.tr-detail .val { font-size:13px; font-weight:600; color:var(--ink); }
+.tr-note { font-size:11px; color:#5a5040; margin-top:8px; line-height:1.5; }
+
+/* ── FOOD ── */
+.food-day { margin-bottom:1.4rem; }
+.food-day-title {
+  font-size:12px; font-weight:600; color:#5a4e3a;
+  letter-spacing:1px; margin-bottom:8px; padding-left:4px;
+  display:flex; align-items:center; gap:6px;
+}
+.food-day-title::after { content:''; flex:1; height:1px; background:var(--border); }
+.food-card {
+  background:#fff; border:1px solid var(--border); border-radius:12px;
+  padding:12px 14px; margin-bottom:8px;
+}
+.food-card-top { display:flex; gap:10px; align-items:flex-start; }
+.food-meal { font-size:10px; color:var(--muted); min-width:28px; margin-top:2px; }
+.food-info { flex:1; }
+.food-name { font-size:13px; font-weight:600; margin-bottom:2px; color:var(--ink); }
+.food-shop { font-size:11px; color:var(--accent); margin-bottom:4px; }
+.food-desc { font-size:11px; color:var(--muted); line-height:1.5; }
+.food-price { font-size:12px; font-weight:600; color:var(--ink); white-space:nowrap; }
+.food-tag { font-size:10px; padding:2px 7px; border-radius:20px; display:inline-block; margin-top:4px; }
+.must { background:#fef3d0; color:#7a5000; }
+.sashimi { background:#daeef5; color:#0a4a5a; }
+
+/* 맛집 방문 기록 */
+.food-visited-bar {
+  display:flex; align-items:center; gap:8px; margin-top:10px;
+  padding-top:10px; border-top:1px solid #f0ede8;
+}
+.visit-toggle {
+  display:flex; align-items:center; gap:6px; cursor:pointer;
+  font-size:11px; color:var(--muted); user-select:none;
+}
+.visit-toggle input[type=checkbox] { display:none; }
+.visit-check {
+  width:18px; height:18px; border-radius:5px; border:1.5px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  font-size:11px; background:#fff; transition:all 0.2s; flex-shrink:0;
+}
+.visit-toggle.visited .visit-check { background:var(--solo); border-color:var(--solo); color:#fff; }
+.visit-toggle.visited span { color:var(--solo); font-weight:600; }
+.food-memo-input {
+  flex:1; font-size:11px; border:1px solid var(--border); border-radius:8px;
+  padding:5px 9px; font-family:'Noto Sans KR',sans-serif;
+  background:#faf9f6; color:var(--ink); outline:none;
+}
+.food-memo-input:focus { border-color:var(--accent); }
+.food-rating { display:flex; gap:2px; }
+.star-btn { background:none; border:none; font-size:14px; cursor:pointer; padding:0; line-height:1; color:#ddd; transition:color 0.1s; }
+.star-btn.on { color:#f0c040; }
+
+/* ── BUDGET ── */
+.budget-top {
+  background:linear-gradient(135deg,#0e1a14,#1a2010);
+  border-radius:16px; padding:1.4rem; margin-bottom:1rem; color:#fff;
+}
+.budget-top .lbl { font-size:10px; color:rgba(255,255,255,0.5); letter-spacing:2px; margin-bottom:6px; }
+.budget-total { font-family:'Noto Serif KR',serif; font-size:2rem; font-weight:700; color:#fff; }
+.budget-total sub { font-size:13px; color:rgba(255,255,255,0.5); font-weight:400; }
+.budget-bar { height:4px; background:rgba(255,255,255,0.1); border-radius:2px; margin:10px 0; overflow:hidden; }
+.budget-bar-fill { height:100%; background:var(--accent); border-radius:2px; transition:width 0.6s ease; }
+.budget-used-lbl { font-size:11px; color:rgba(255,255,255,0.5); }
+.budget-goal-row {
+  display:flex; align-items:center; gap:8px; margin-top:10px;
+}
+.budget-goal-row .lbl2 { font-size:11px; color:rgba(255,255,255,0.5); flex-shrink:0; }
+.budget-goal-input {
+  background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2);
+  border-radius:8px; padding:5px 10px; font-size:13px; font-weight:700;
+  color:#fff; width:140px; text-align:right;
+  font-family:'Noto Sans KR',sans-serif; outline:none;
+}
+.budget-goal-input:focus { border-color:rgba(193,127,62,0.6); }
+
+/* 환율 계산기 */
+.exchange-card {
+  background:#fff; border:1px solid var(--border); border-radius:14px;
+  padding:14px; margin-bottom:10px; overflow:hidden;
+}
+.exchange-title { font-size:13px; font-weight:700; color:var(--ink); margin-bottom:10px; display:flex; align-items:center; gap:6px; }
+.exchange-row { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+.exchange-row label { font-size:11px; color:var(--muted); width:28px; flex-shrink:0; }
+.exchange-input {
+  flex:1; padding:8px 12px; border:1px solid var(--border); border-radius:10px;
+  font-size:15px; font-weight:600; font-family:'Noto Sans KR',sans-serif;
+  color:var(--ink); background:#faf9f6; outline:none; text-align:right;
+}
+.exchange-input:focus { border-color:var(--accent); }
+.exchange-rate-row { font-size:11px; color:var(--muted); display:flex; align-items:center; justify-content:space-between; margin-top:4px; }
+.exchange-rate-val { font-weight:600; color:var(--accent); }
+.rate-edit-btn { font-size:10px; border:1px solid var(--border); border-radius:10px; padding:2px 8px; background:none; cursor:pointer; color:var(--muted); font-family:'Noto Sans KR',sans-serif; }
+
+/* 메모장 */
+.memo-card { background:#fff; border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:10px; }
+.memo-card textarea {
+  width:100%; border:none; background:transparent; font-size:13px; line-height:1.8;
+  font-family:'Noto Sans KR',sans-serif; color:var(--ink); resize:none; outline:none;
+  min-height:120px;
+}
+.memo-card textarea::placeholder { color:#ccc; }
+
+/* 체크리스트 */
+.checklist-card { background:#fff; border:1px solid var(--border); border-radius:14px; margin-bottom:10px; overflow:hidden; }
+.checklist-head { padding:12px 14px; font-size:13px; font-weight:700; color:var(--ink); border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+.checklist-head span { font-size:11px; font-weight:400; color:var(--muted); }
+.check-item { display:flex; align-items:center; gap:10px; padding:10px 14px; border-bottom:1px solid #f5f4f0; cursor:pointer; }
+.check-item:last-child { border-bottom:none; }
+.check-box { width:18px; height:18px; border-radius:5px; border:1.5px solid var(--border); display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:all 0.2s; }
+.check-item.done .check-box { background:var(--solo); border-color:var(--solo); color:#fff; }
+.check-item.done .check-text { text-decoration:line-through; color:var(--muted); }
+.check-text { font-size:13px; color:var(--ink); flex:1; }
+.check-add-row { padding:10px 14px; }
+.check-add-row input { width:100%; border:1px dashed var(--border); border-radius:8px; padding:7px 12px; font-size:12px; font-family:'Noto Sans KR',sans-serif; color:var(--ink); background:#faf9f6; outline:none; }
+.check-add-row input:focus { border-color:var(--accent); border-style:solid; }
+
+/* Budget items */
+.fixed-row { display:flex; align-items:center; justify-content:space-between; padding:8px 14px; border-bottom:1px solid #f5f4f0; gap:8px; }
+.fixed-row:last-child { border-bottom:none; }
+.fixed-left { display:flex; align-items:center; gap:6px; flex:1; min-width:0; }
+.fixed-icon { font-size:13px; flex-shrink:0; }
+.fixed-name { font-size:12px; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.fixed-right { display:flex; align-items:center; gap:6px; }
+.fixed-input { width:110px; padding:4px 8px; border:1px solid var(--border); border-radius:8px; font-size:12px; text-align:right; font-family:'Noto Sans KR',sans-serif; background:#faf9f6; color:var(--ink); }
+.fixed-input:focus { outline:none; border-color:var(--accent); }
+.del-btn { background:none; border:none; color:#ccc; font-size:16px; cursor:pointer; padding:0 2px; line-height:1; }
+.del-btn:hover { color:#d04040; }
+.add-btn { background:none; border:1px dashed var(--border); border-radius:8px; padding:6px 12px; font-size:12px; color:var(--muted); cursor:pointer; width:100%; font-family:'Noto Sans KR',sans-serif; }
+.add-btn:hover { border-color:var(--accent); color:var(--accent); }
+
+.day-bcard { background:#fff; border:1px solid var(--border); border-radius:12px; margin-bottom:8px; overflow:hidden; }
+.day-bcard-head { padding:10px 14px; display:flex; align-items:center; gap:8px; justify-content:space-between; cursor:pointer; border-bottom:1px solid transparent; transition:border-color 0.2s; }
+.day-bcard-head.open { border-bottom-color:var(--border); }
+.day-bcard-head .left { display:flex; align-items:center; gap:8px; flex:1; min-width:0; }
+.day-dtag { font-size:10px; font-weight:600; padding:3px 9px; border-radius:20px; background:#f0e8d8; color:#7a4a00; white-space:nowrap; }
+.day-dlabel { font-size:12px; font-weight:600; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.day-dtotal { font-size:13px; font-weight:700; color:var(--accent); white-space:nowrap; }
+.day-bbody { display:none; padding:8px 0; }
+.day-bbody.open { display:block; }
+
+.item-row { display:flex; align-items:center; gap:8px; padding:6px 14px; border-bottom:1px solid #f8f7f4; }
+.item-row:last-child { border-bottom:none; }
+.item-type { font-size:10px; padding:2px 7px; border-radius:20px; white-space:nowrap; flex-shrink:0; }
+.type-spend { background:#fdecd8; color:#7a3000; }
+.type-save { background:#d8f0e0; color:#105020; }
+.type-memo { background:#e8e4f0; color:#382860; }
+.item-desc { flex:1; font-size:12px; color:var(--ink); min-width:0; }
+.item-desc input { width:100%; border:none; background:transparent; font-size:12px; font-family:'Noto Sans KR',sans-serif; color:var(--ink); outline:none; }
+.item-desc input::placeholder { color:#ccc; }
+.item-amt { display:flex; align-items:center; gap:4px; }
+.item-amt input { width:90px; padding:4px 6px; border:1px solid var(--border); border-radius:8px; font-size:12px; text-align:right; font-family:'Noto Sans KR',sans-serif; background:#faf9f6; color:var(--ink); }
+.item-amt input:focus { outline:none; border-color:var(--accent); }
+.item-sign { font-size:12px; font-weight:700; width:12px; text-align:center; flex-shrink:0; }
+.sign-plus { color:#c17f3e; }
+.sign-minus { color:#3a8a50; }
+.item-add-row { padding:8px 14px 10px; display:flex; gap:6px; flex-wrap:wrap; }
+.item-add-btn { font-size:11px; padding:5px 10px; border-radius:20px; border:1px solid var(--border); background:none; cursor:pointer; font-family:'Noto Sans KR',sans-serif; color:var(--muted); }
+.item-add-btn:hover { border-color:var(--accent); color:var(--accent); }
+
+/* save indicator */
+.save-toast {
+  position:fixed; bottom:calc(1.5rem + env(safe-area-inset-bottom)); right:1rem;
+  background:var(--ink); color:#fff; font-size:11px; padding:8px 16px;
+  border-radius:20px; opacity:0; pointer-events:none; transition:opacity 0.3s; z-index:999;
+}
+.save-toast.show { opacity:1; }
+
+/* legend */
+.legend { display:flex; gap:12px; flex-wrap:wrap; padding:4px 0 12px; }
+.legend-item { display:flex; align-items:center; gap:5px; font-size:11px; color:var(--muted); }
+.legend-dot { width:8px; height:8px; border-radius:50%; }
+
+/* install banner */
+.install-banner {
+  background:linear-gradient(135deg,#1a2010,#0d1520);
+  margin:1rem 1rem 0; border-radius:14px; padding:12px 14px;
+  display:flex; align-items:center; gap:10px;
+}
+.install-banner-text { flex:1; font-size:12px; color:rgba(255,255,255,0.7); line-height:1.5; }
+.install-banner-text strong { color:#fff; display:block; margin-bottom:2px; font-size:13px; }
+.install-btn { background:var(--accent); color:#fff; border:none; border-radius:10px; padding:8px 14px; font-size:12px; font-family:'Noto Sans KR',sans-serif; cursor:pointer; white-space:nowrap; font-weight:600; }
+.install-close { background:none; border:none; color:rgba(255,255,255,0.3); font-size:18px; cursor:pointer; padding:0; line-height:1; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">HIROSHIMA TRAVEL GUIDE</div>
+  <h1>히로시마<br><em>6일 완전 일정</em></h1>
+  <div class="hero-dates">대구 출발 · 청주공항 · 히로시마공항 도착</div>
+  <div class="dday-badge" id="dday-badge">
+    <div class="dday-num" id="dday-num">D-?</div>
+    <div class="dday-lbl">여행까지</div>
+  </div>
+  <div class="hero-route">
+    <span>대구</span><span>→</span><span>대전역 KTX</span><span>→</span>
+    <span>청주공항 무궁화</span><span>→</span><span class="hl">✈ 히로시마</span><span>→</span>
+    <span>미야지마</span><span>→</span><span>구레</span><span>→</span>
+    <span>오쿠노시마</span><span>→</span><span>다케하라</span><span>→</span>
+    <span>오노미치</span><span>→</span><span>도모노우라</span><span>→</span>
+    <span class="hl">후쿠야마 ✈</span><span>→</span><span>청주공항</span><span>→</span><span>대구 귀가</span>
+  </div>
+  <div class="hero-budget">
+    <div class="lbl">총 지출 (비행기 포함)</div>
+    <div class="amt" id="hero-total">계산중... <span>원</span></div>
+  </div>
+  <div class="scroll-cue">▾ 스크롤</div>
+</div>
+
+<!-- Install Banner -->
+<div class="install-banner" id="install-banner" style="display:none;">
+  <div class="install-banner-text">
+    <strong>📱 앱으로 설치하기</strong>
+    홈 화면에 추가하면 오프라인에서도 사용 가능해요
+  </div>
+  <button class="install-btn" id="install-btn">설치</button>
+  <button class="install-close" id="install-close-btn">×</button>
+</div>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <button class="nb on" data-sec="depart">✈ 출발/귀국</button>
+  <button class="nb" data-sec="d1">Day 1</button>
+  <button class="nb" data-sec="d2">Day 2</button>
+  <button class="nb" data-sec="d3">Day 3</button>
+  <button class="nb" data-sec="d4">Day 4</button>
+  <button class="nb" data-sec="d5">Day 5</button>
+  <button class="nb" data-sec="d6">Day 6</button>
+  <button class="nb" data-sec="transport">🚆 이동</button>
+  <button class="nb" data-sec="food">🍣 맛집</button>
+  <button class="nb" data-sec="budget">💴 예산</button>
+  <button class="nb" data-sec="memo">📝 메모</button>
+</nav>
+
+<!-- ===== 출발/귀국 ===== -->
+<div class="sec on" id="sec-depart">
+  <div class="sec-title"><span class="icon">✈</span> 출발 & 귀국 동선</div>
+  <div style="font-size:12px;font-weight:600;color:#5a4e3a;margin-bottom:10px;letter-spacing:1px;">[ 출국일 ]</div>
+  <div class="tl-card">
+    <div class="tl-head">
+      <span class="day-num tag-gold">출국</span>
+      <span class="day-label">대구 → 청주공항 → 히로시마</span>
+    </div>
+    <div class="slot"><div class="tc"><span class="t">06:30</span><div class="dot" style="background:#c17f3e"></div><div class="line"></div></div><div class="cc"><div class="sn">대구 출발 (집)</div><div class="sd">택시 or 버스로 동대구역 이동. 여유 있게 출발</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">07:30</span><div class="dot" style="background:#3d6fa0"></div><div class="line"></div></div><div class="cc"><div class="sn">동대구역 → 대전역 KTX</div><div class="sd">KTX 탑승. 약 55분 소요. 요금 약 18,000~22,000원 · 청주행 무궁화 시간에 맞춰 예매 필수</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">08:30</span><div class="dot" style="background:#3d6fa0"></div><div class="line"></div></div><div class="cc"><div class="sn">대전역 도착 → 무궁화호 환승</div><div class="sd">대전역에서 충북선 무궁화호로 환승. 청주공항역까지 약 40분. 요금 약 3,000원</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">09:30</span><div class="dot" style="background:#3d6fa0"></div><div class="line"></div></div><div class="cc"><div class="sn">청주공항역 도착 → 공항 이동</div><div class="sd">역에서 공항까지 도보 또는 셔틀 약 5~10분</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">10:00</span><div class="dot" style="background:#c17f3e"></div><div class="line"></div></div><div class="cc"><div class="sn">청주공항 도착 — 체크인 & 수속</div><div class="sd">출발 3시간 전 도착 권장. 수하물 위탁, 출국심사, 면세 쇼핑</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">13:30</span><div class="dot" style="background:#c17f3e"></div><div class="line"></div></div><div class="cc"><div class="sn">청주공항 출발 ✈</div><div class="sd">히로시마 직항 출발</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">14:50</span><div class="dot" style="background:#4a7a4a"></div><div class="line"></div></div><div class="cc"><div class="sn">히로시마공항 도착 🇯🇵</div><div class="sd">입국심사 → 수하물 수취 → 리무진버스 탑승</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">16:00</span><div class="dot" style="background:#4a7a4a"></div><div class="line"></div></div><div class="cc"><div class="sn">리무진버스 → 히로시마역</div><div class="sd">약 45분 소요. 요금 1,370엔. 히로시마역 도착 후 Day 1 일정 시작</div></div></div>
+    <div class="tip">💡 동대구→대전 KTX / 대전→청주공항 무궁화 시간표는 코레일 앱에서 연속 예매 가능. 환승 시간 최소 30분 이상 여유 확보 추천</div>
+  </div>
+  <div style="font-size:12px;font-weight:600;color:#5a4e3a;margin:1.2rem 0 10px;letter-spacing:1px;">[ 귀국일 ]</div>
+  <div class="tl-card">
+    <div class="tl-head">
+      <span class="day-num tag-gold">귀국</span>
+      <span class="day-label">히로시마공항 → 청주공항 → 대구 귀가</span>
+    </div>
+    <div class="slot"><div class="tc"><span class="t">12:00</span><div class="dot" style="background:#4a7a4a"></div><div class="line"></div></div><div class="cc"><div class="sn">후쿠야마역 출발 → 히로시마공항</div><div class="sd">신칸센 히카리 → 미하라역 → 버스 30분 / 또는 직행버스 1시간 20분. 공항 2시간 전 도착 목표</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">14:00</span><div class="dot" style="background:#c17f3e"></div><div class="line"></div></div><div class="cc"><div class="sn">히로시마공항 도착 — 탑승 수속</div><div class="sd">체크인, 출국심사, 면세 잔돈 처리</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">15:55</span><div class="dot" style="background:#c17f3e"></div><div class="line"></div></div><div class="cc"><div class="sn">히로시마공항 출발 ✈</div><div class="sd">청주 직항 출발</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">17:15</span><div class="dot" style="background:#3d6fa0"></div><div class="line"></div></div><div class="cc"><div class="sn">청주공항 도착 🇰🇷</div><div class="sd">입국심사 → 수하물 수취</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">18:00</span><div class="dot" style="background:#3d6fa0"></div><div class="line"></div></div><div class="cc"><div class="sn">청주공항역 → 대전역 무궁화</div><div class="sd">약 40분. 요금 약 3,000원</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">18:50</span><div class="dot" style="background:#3d6fa0"></div><div class="line"></div></div><div class="cc"><div class="sn">대전역 → 동대구역 KTX</div><div class="sd">약 55분. 요금 약 18,000~22,000원</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">20:00</span><div class="dot" style="background:#c17f3e"></div><div class="line"></div></div><div class="cc"><div class="sn">대구 귀가 🏠</div><div class="sd">동대구역에서 택시 or 버스로 집까지</div></div></div>
+    <div class="tip">💡 귀국 후 대전→대구 KTX는 당일 현장 구매도 가능하지만 미리 예매해두면 안심</div>
+  </div>
+</div>
+
+<!-- ===== DAY 1 ===== -->
+<div class="sec" id="sec-d1">
+  <div class="sec-title"><span class="day-num tag-group" style="font-size:13px">Day 1</span> 히로시마 입국 & 시내</div>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#3d6fa0"></div>3인 동행</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#c17f3e"></div>이동</div>
+  </div>
+  <div class="tl-card">
+    <div class="tl-head">
+      <span class="grp-tag tag-group">3인 동행</span>
+      <span class="day-meta">히로시마 숙박</span>
+    </div>
+    <div class="slot"><div class="tc"><span class="t">14:50</span><div class="dot" style="background:#c17f3e"></div><div class="line"></div></div><div class="cc"><div class="sn">히로시마공항 도착</div><div class="sd">입국심사 → 수하물 수취 → 리무진버스 탑승 (1,370엔)</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">16:00</span><div class="dot" style="background:#3d6fa0"></div><div class="line"></div></div><div class="cc"><div class="sn">히로시마역 도착</div><div class="sd">노면전차 1일권 800엔 구매. 숙소 체크인 & 짐 정리</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">17:00</span><div class="dot" style="background:#3d6fa0"></div><div class="line"></div></div><div class="cc"><div class="sn">평화기념자료관</div><div class="sd">입장 200엔. 약 1.5시간. 먼저 입장 후 공원 산책 추천</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">18:30</span><div class="dot" style="background:#3d6fa0"></div><div class="line"></div></div><div class="cc"><div class="sn">평화기념공원 & 원폭돔</div><div class="sd">석양빛 원폭돔. 위령비, 평화의 불. 노면전차로 이동</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">19:30</span><div class="dot" style="background:#3d6fa0"></div><div class="line"></div></div><div class="cc"><div class="sn">저녁 — 오코노미무라</div><div class="sd">히로시마식 오코노미야키. 혼다야·미소노 추천. 1,000~1,200엔</div></div></div>
+    <div class="tip">💡 노면전차 1일권 800엔으로 시내 자유이동 / 내일 미야지마 조수 시간 미리 확인</div>
+    <div class="hotel-row">🏨 호텔 홋케 클럽 히로시마 — 약 6,500엔 (평화공원 도보 10분)</div>
+  </div>
+</div>
+
+<!-- ===== DAY 2 ===== -->
+<div class="sec" id="sec-d2">
+  <div class="sec-title"><span class="day-num tag-group" style="font-size:13px">Day 2</span> 미야지마 섬 + 1박</div>
+  <div class="tl-card">
+    <div class="tl-head">
+      <span class="grp-tag tag-group">3인 동행</span>
+      <span class="grp-tag tag-gold">1박 특전</span>
+      <span class="day-meta">미야지마 숙박</span>
+    </div>
+    <div class="slot"><div class="tc"><span class="t">08:00</span><div class="dot" style="background:#c17f3e"></div><div class="line"></div></div><div class="cc"><div class="sn">히로시마역 출발</div><div class="sd">JR 산요본선 → 미야지마구치역 (30분, 410엔) → 페리 10분 (200엔)</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">09:30</span><div class="dot" style="background:#3d6fa0"></div><div class="line"></div></div><div class="cc"><div class="sn">이쓰쿠시마 신사</div><div class="sd">입장 300엔. 조수 시간 맞춰 방문. 만조 시 도리이 게이트 물 위에 뜸</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">11:00</span><div class="dot" style="background:#3d6fa0"></div><div class="line"></div></div><div class="cc"><div class="sn">미센 산 로프웨이 & 정상</div><div class="sd">왕복 1,800엔. 세토내해 파노라마. 정상 산책 포함 약 2시간</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">13:30</span><div class="dot" style="background:#3d6fa0"></div><div class="line"></div></div><div class="cc"><div class="sn">점심 — 굴구이 & 아나고메시</div><div class="sd">카키야 굴구이 500~800엔 / 우에노 아나고메시 1,850엔~</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">15:00</span><div class="dot" style="background:#3d6fa0"></div><div class="line"></div></div><div class="cc"><div class="sn">다이간지 & 섬 안쪽 산책</div><div class="sd">관광객 적은 안쪽 골목. 사슴과 함께. 모미지만주 쇼핑</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">17:00</span><div class="dot" style="background:#c17f3e"></div><div class="line"></div></div><div class="cc"><div class="sn">석양 도리이 감상 ⭐ 1박 특전</div><div class="sd">관광객 빠진 뒤 해변에서 조용히. 미야지마 1박의 핵심 순간</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">19:00</span><div class="dot" style="background:#3d6fa0"></div><div class="line"></div></div><div class="cc"><div class="sn">숙소 저녁</div><div class="sd">료칸 2식 포함 카이세키 (세토내해 생선회 코스) · 회 좋아하면 이와소 료칸 강력 추천</div></div></div>
+    <div class="tip">💡 조수 시간표 출발 전날 꼭 확인 / 사슴 가방 조심 / 내일 06:30 기상 준비</div>
+    <div class="hotel-row">🏨 게스트하우스 미쿠니야 (~4,000엔) / 오야도 츠키우사기 (~8,000엔) / 이와소 료칸 (~25,000엔 2식포함)</div>
+  </div>
+</div>
+
+<!-- ===== DAY 3 ===== -->
+<div class="sec" id="sec-d3">
+  <div class="sec-title"><span class="day-num tag-group" style="font-size:13px">Day 3</span> 미야지마 아침 → 구레 → 오쿠노시마 → 다케하라</div>
+  <div class="tl-card">
+    <div class="tl-head">
+      <span class="grp-tag tag-group">3인→혼자</span>
+      <span class="grp-tag tag-new">오쿠노시마</span>
+      <span class="day-meta">다케하라 숙박</span>
+    </div>
+    <div class="slot"><div class="tc"><span class="t">06:30</span><div class="dot" style="background:#c17f3e"></div><div class="line"></div></div><div class="cc"><div class="sn">이른 아침 도리이 산책 ⭐ 1박 특전</div><div class="sd">안개 낀 새벽 신사+도리이 독점. 사진 최고 타이밍</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">08:00</span><div class="dot" style="background:#3d6fa0"></div><div class="line"></div></div><div class="cc"><div class="sn">조식 & 체크아웃 → 구레 이동</div><div class="sd">페리 → 미야지마구치 → 히로시마 환승 → 구레역 (총 약 1시간 10분)</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">10:00</span><div class="dot" style="background:#3d6fa0"></div><div class="line"></div></div><div class="cc"><div class="sn">야마토 박물관 + 철함관 (3인 함께)</div><div class="sd">야마토 박물관 800엔 + 철함관 무료. 합쳐서 약 2~2.5시간</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">12:00</span><div class="dot" style="background:#3d6fa0"></div><div class="line"></div></div><div class="cc"><div class="sn">점심 + 친구들 배웅 👋</div><div class="sd">해군 카레 같이 먹고 구레역 작별. 900~1,200엔</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">13:30</span><div class="dot" style="background:#b06040"></div><div class="line"></div></div><div class="cc"><div class="sn">구레 → 타다노우미항 (혼자)</div><div class="sd">JR 구레선 약 20분 (320엔) → 타다노우미항 도착</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">14:15</span><div class="dot" style="background:#b06040"></div><div class="line"></div></div><div class="cc"><div class="sn">오쿠노시마 🐰 토끼섬 탐방</div><div class="sd">페리 15분 (310엔). 토끼 먹이 매점 구매 (100엔~). 독가스 자료관 무료. 섬 한 바퀴 약 1.5시간</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">16:00</span><div class="dot" style="background:#c17f3e"></div><div class="line"></div></div><div class="cc"><div class="sn">타다노우미 → 다케하라</div><div class="sd">페리 15분 → JR 10분 (200엔). 체크인</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">17:00</span><div class="dot" style="background:#4a7a4a"></div><div class="line"></div></div><div class="cc"><div class="sn">다케하라 전통 거리 석양 산책</div><div class="sd">에도~메이지 흰 벽 거리. 석양빛 사진 예쁨. 죽루 주조 견학 무료</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">19:00</span><div class="dot" style="background:#4a7a4a"></div><div class="line"></div></div><div class="cc"><div class="sn">저녁 — 다케하라 이자카야</div><div class="sd">술지게미 요리·지역 사케. 전통 거리 주변</div></div></div>
+    <div class="tip">💡 철함관 월요일 휴관 주의 / 오쿠노시마 페리 30분 간격 운항 / 오후 토끼 먹이 시간 활발</div>
+    <div class="hotel-row">🏨 고민카 TAKENOWA 풍 — 약 5,000엔 (평점 5.0, 전통 가옥)</div>
+  </div>
+</div>
+
+<!-- ===== DAY 4 ===== -->
+<div class="sec" id="sec-d4">
+  <div class="sec-title"><span class="day-num tag-solo" style="font-size:13px">Day 4</span> 다케하라 아침 → 오노미치 하루</div>
+  <div class="tl-card">
+    <div class="tl-head">
+      <span class="grp-tag tag-solo">혼자</span>
+      <span class="day-meta">오노미치 숙박</span>
+    </div>
+    <div class="slot"><div class="tc"><span class="t">07:30</span><div class="dot" style="background:#4a7a4a"></div><div class="line"></div></div><div class="cc"><div class="sn">다케하라 이른 아침 산책</div><div class="sd">관광객 없는 고요한 전통 거리. 아침 카페 한 잔</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">09:00</span><div class="dot" style="background:#c17f3e"></div><div class="line"></div></div><div class="cc"><div class="sn">체크아웃 → 오노미치 이동</div><div class="sd">JR 산요본선 약 40분 (860엔). 숙소에 짐 맡기기</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">10:30</span><div class="dot" style="background:#4a7a4a"></div><div class="line"></div></div><div class="cc"><div class="sn">센코지 로프웨이 & 전망대</div><div class="sd">왕복 500엔. 세토내해+섬 전망. 맑은 오전 공기</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">12:00</span><div class="dot" style="background:#4a7a4a"></div><div class="line"></div></div><div class="cc"><div class="sn">절 산책 코스 & 고양이 골목</div><div class="sd">25개 절 이어지는 언덕길. 고양이 포인트 곳곳. 천천히 내려오기</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">13:30</span><div class="dot" style="background:#4a7a4a"></div><div class="line"></div></div><div class="cc"><div class="sn">점심 — 오노미치 라멘</div><div class="sd">아사히·야마네코 추천. 800~900엔</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">15:00</span><div class="dot" style="background:#4a7a4a"></div><div class="line"></div></div><div class="cc"><div class="sn">혼도리 상점가 & 레트로 카페</div><div class="sd">오노미치 특유 레트로 감성. 시마나미 해도 기점 해안 산책</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">17:00</span><div class="dot" style="background:#4a7a4a"></div><div class="line"></div></div><div class="cc"><div class="sn">석양 전망대 재방문 (옵션)</div><div class="sd">센코지 전망대 석양. 낮과 완전히 다른 분위기</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">19:00</span><div class="dot" style="background:#4a7a4a"></div><div class="line"></div></div><div class="cc"><div class="sn">저녁 — 해산물 이자카야</div><div class="sd">세토내해 문어·전어 안주. 오노미치 항구 주변</div></div></div>
+    <div class="tip">💡 이로하소 오너 요코씨에게 숨겨진 맛집 꼭 물어보기</div>
+    <div class="hotel-row">🏨 오노미치 게스트하우스 이로하소 — 약 4,000엔 (평점 4.8)</div>
+  </div>
+</div>
+
+<!-- ===== DAY 5 ===== -->
+<div class="sec" id="sec-d5">
+  <div class="sec-title"><span class="day-num tag-solo" style="font-size:13px">Day 5</span> 오노미치 → 도모노우라 → 후쿠야마</div>
+  <div class="tl-card">
+    <div class="tl-head">
+      <span class="grp-tag tag-solo">혼자</span>
+      <span class="day-meta">후쿠야마 숙박</span>
+    </div>
+    <div class="slot"><div class="tc"><span class="t">07:00</span><div class="dot" style="background:#4a7a4a"></div><div class="line"></div></div><div class="cc"><div class="sn">오노미치 이른 아침 절 코스</div><div class="sd">새벽 인적 없는 절 산책. 고양이 이 시간에 많이 출몰</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">09:00</span><div class="dot" style="background:#c17f3e"></div><div class="line"></div></div><div class="cc"><div class="sn">체크아웃 → 후쿠야마 이동</div><div class="sd">JR 약 20분, 510엔. 코인로커에 짐 보관</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">10:00</span><div class="dot" style="background:#c17f3e"></div><div class="line"></div></div><div class="cc"><div class="sn">도모노우라 버스 출발</div><div class="sd">후쿠야마역 5번 버스 약 40분 (670엔). 포뇨 배경지</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">11:00</span><div class="dot" style="background:#4a7a4a"></div><div class="line"></div></div><div class="cc"><div class="sn">도모노우라 항구 마을 산책</div><div class="sd">옛 창고거리, 등대, 선착장. 조용한 어항 마을 분위기</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">12:30</span><div class="dot" style="background:#4a7a4a"></div><div class="line"></div></div><div class="cc"><div class="sn">점심 — 도미회 & 타이메시 🐟</div><div class="sd">앞바다 활어 도미회 or 도미밥. 1,500~2,500엔. 회 마니아 필수!</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">14:00</span><div class="dot" style="background:#4a7a4a"></div><div class="line"></div></div><div class="cc"><div class="sn">센스이지마 섬 유람선</div><div class="sd">왕복 240엔. 5분 거리 섬. 약 1시간</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">16:00</span><div class="dot" style="background:#4a7a4a"></div><div class="line"></div></div><div class="cc"><div class="sn">도모노우라 석양 감상</div><div class="sd">호메이슈(보명주) 시음. 석양 유명 항구</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">17:30</span><div class="dot" style="background:#c17f3e"></div><div class="line"></div></div><div class="cc"><div class="sn">후쿠야마 귀환 & 체크인</div><div class="sd">버스 40분. 코인로커 짐 찾기</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">19:00</span><div class="dot" style="background:#4a7a4a"></div><div class="line"></div></div><div class="cc"><div class="sn">저녁 — 갈치회</div><div class="sd">후쿠야마 특산. 한국에서 못 먹는 별미. 역 주변 이자카야</div></div></div>
+    <div class="tip">💡 도모노우라 버스 막차 시간 미리 확인 / 오후 석양 방문이 가장 아름다움</div>
+    <div class="hotel-row">🏨 후쿠야마 스테이션 인 — 약 5,500엔 (역 바로 앞)</div>
+  </div>
+</div>
+
+<!-- ===== DAY 6 ===== -->
+<div class="sec" id="sec-d6">
+  <div class="sec-title"><span class="day-num tag-solo" style="font-size:13px">Day 6</span> 후쿠야마성 → 히로시마공항 귀국</div>
+  <div class="tl-card">
+    <div class="tl-head">
+      <span class="grp-tag tag-solo">혼자</span>
+      <span class="day-meta">귀국일</span>
+    </div>
+    <div class="slot"><div class="tc"><span class="t">08:00</span><div class="dot" style="background:#4a7a4a"></div><div class="line"></div></div><div class="cc"><div class="sn">후쿠야마성 관람</div><div class="sd">역 바로 앞. 입장 200엔. 월요일 휴관 주의. 약 1~1.5시간</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">09:30</span><div class="dot" style="background:#4a7a4a"></div><div class="line"></div></div><div class="cc"><div class="sn">마지막 쇼핑</div><div class="sd">역 지하상가에서 기념품 마무리. 공항보다 저렴</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">11:00</span><div class="dot" style="background:#4a7a4a"></div><div class="line"></div></div><div class="cc"><div class="sn">마지막 점심</div><div class="sd">후쿠야마 라멘 or 정식. 가볍게</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">12:00</span><div class="dot" style="background:#c17f3e"></div><div class="line"></div></div><div class="cc"><div class="sn">히로시마공항 이동 출발</div><div class="sd">신칸센(히카리) → 미하라역 → 공항버스 30분 / 또는 직행버스 1시간 20분</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">14:00</span><div class="dot" style="background:#c17f3e"></div><div class="line"></div></div><div class="cc"><div class="sn">히로시마공항 도착 & 탑승 수속</div><div class="sd">체크인, 출국심사, 면세 잔돈 처리</div></div></div>
+    <div class="slot"><div class="tc"><span class="t">15:55</span><div class="dot" style="background:#c17f3e"></div><div class="line"></div></div><div class="cc"><div class="sn">히로시마공항 출발 ✈ 청주행</div><div class="sd">17:15 청주공항 도착 예정</div></div></div>
+    <div class="tip">💡 후쿠야마→히로시마공항 직행버스 시간표 전날 밤 꼭 확인 필수</div>
+  </div>
+</div>
+
+<!-- ===== 이동 수단 ===== -->
+<div class="sec" id="sec-transport">
+  <div class="sec-title"><span class="icon">🚆</span> 구간별 이동 수단 & 요금</div>
+  <div style="font-size:12px;font-weight:600;color:#5a4e3a;margin-bottom:10px;letter-spacing:1px;">[ 한국 ]</div>
+  <div class="tr-card">
+    <div class="tr-route"><span class="tr-from">동대구역</span><span class="tr-arrow">→</span><span class="tr-to">대전역</span><span class="tr-badge">KTX</span></div>
+    <div class="tr-details">
+      <div class="tr-detail"><div class="lbl">소요시간</div><div class="val">약 55분</div></div>
+      <div class="tr-detail"><div class="lbl">요금</div><div class="val">18,000~22,000원</div></div>
+      <div class="tr-detail"><div class="lbl">배차</div><div class="val">30분 간격</div></div>
+    </div>
+    <div class="tr-note">코레일 앱 사전 예매 추천. 출발 최소 30분 전 도착</div>
+  </div>
+  <div class="tr-card">
+    <div class="tr-route"><span class="tr-from">대전역</span><span class="tr-arrow">→</span><span class="tr-to">청주공항역</span><span class="tr-badge">무궁화호 (충북선)</span></div>
+    <div class="tr-details">
+      <div class="tr-detail"><div class="lbl">소요시간</div><div class="val">약 40분</div></div>
+      <div class="tr-detail"><div class="lbl">요금</div><div class="val">약 3,000원</div></div>
+      <div class="tr-detail"><div class="lbl">배차</div><div class="val">1~2시간 간격</div></div>
+    </div>
+    <div class="tr-note">⚠️ 배차 간격 넓으니 시간표 사전 확인 필수. 역에서 공항까지 도보 5~10분</div>
+  </div>
+  <div style="font-size:12px;font-weight:600;color:#5a4e3a;margin:1.2rem 0 10px;letter-spacing:1px;">[ 일본 — 공항 ]</div>
+  <div class="tr-card">
+    <div class="tr-route"><span class="tr-from">히로시마공항</span><span class="tr-arrow">↔</span><span class="tr-to">히로시마역</span><span class="tr-badge">리무진버스</span></div>
+    <div class="tr-details">
+      <div class="tr-detail"><div class="lbl">소요시간</div><div class="val">약 45분</div></div>
+      <div class="tr-detail"><div class="lbl">요금</div><div class="val">1,370엔</div></div>
+      <div class="tr-detail"><div class="lbl">배차</div><div class="val">30분 간격</div></div>
+    </div>
+  </div>
+  <div class="tr-card">
+    <div class="tr-route"><span class="tr-from">후쿠야마</span><span class="tr-arrow">→</span><span class="tr-to">히로시마공항</span><span class="tr-badge">직행버스 or 신칸센+버스</span></div>
+    <div class="tr-details">
+      <div class="tr-detail"><div class="lbl">소요시간</div><div class="val">약 1시간 20분</div></div>
+      <div class="tr-detail"><div class="lbl">직행버스</div><div class="val">확인필요</div></div>
+      <div class="tr-detail"><div class="lbl">신칸센+버스</div><div class="val">미하라 경유</div></div>
+    </div>
+    <div class="tr-note">⚠️ 전날 밤 시간표 반드시 확인. 공항 2시간 전 도착 목표</div>
+  </div>
+  <div style="font-size:12px;font-weight:600;color:#5a4e3a;margin:1.2rem 0 10px;letter-spacing:1px;">[ 일본 — 주요 구간 ]</div>
+  <div class="tr-card">
+    <div class="tr-route"><span class="tr-from">히로시마</span><span class="tr-arrow">↔</span><span class="tr-to">미야지마구치</span><span class="tr-badge">JR 산요본선</span></div>
+    <div class="tr-details">
+      <div class="tr-detail"><div class="lbl">소요시간</div><div class="val">약 30분</div></div>
+      <div class="tr-detail"><div class="lbl">요금</div><div class="val">410엔</div></div>
+      <div class="tr-detail"><div class="lbl">페리 추가</div><div class="val">200엔</div></div>
+    </div>
+  </div>
+  <div class="tr-card">
+    <div class="tr-route"><span class="tr-from">히로시마</span><span class="tr-arrow">↔</span><span class="tr-to">구레</span><span class="tr-badge">JR 구레선</span></div>
+    <div class="tr-details">
+      <div class="tr-detail"><div class="lbl">소요시간</div><div class="val">약 35분</div></div>
+      <div class="tr-detail"><div class="lbl">요금</div><div class="val">510엔</div></div>
+      <div class="tr-detail"><div class="lbl">배차</div><div class="val">30분 간격</div></div>
+    </div>
+  </div>
+  <div class="tr-card">
+    <div class="tr-route"><span class="tr-from">구레</span><span class="tr-arrow">→</span><span class="tr-to">타다노우미 (오쿠노시마)</span><span class="tr-badge">JR + 페리</span></div>
+    <div class="tr-details">
+      <div class="tr-detail"><div class="lbl">JR</div><div class="val">320엔 (20분)</div></div>
+      <div class="tr-detail"><div class="lbl">페리</div><div class="val">310엔 (15분)</div></div>
+      <div class="tr-detail"><div class="lbl">페리 배차</div><div class="val">약 30분 간격</div></div>
+    </div>
+  </div>
+  <div class="tr-card">
+    <div class="tr-route"><span class="tr-from">다케하라</span><span class="tr-arrow">→</span><span class="tr-to">오노미치</span><span class="tr-badge">JR 산요본선</span></div>
+    <div class="tr-details">
+      <div class="tr-detail"><div class="lbl">소요시간</div><div class="val">약 40분</div></div>
+      <div class="tr-detail"><div class="lbl">요금</div><div class="val">860엔</div></div>
+      <div class="tr-detail"><div class="lbl"></div><div class="val"></div></div>
+    </div>
+  </div>
+  <div class="tr-card">
+    <div class="tr-route"><span class="tr-from">오노미치</span><span class="tr-arrow">→</span><span class="tr-to">후쿠야마</span><span class="tr-badge">JR 산요본선</span></div>
+    <div class="tr-details">
+      <div class="tr-detail"><div class="lbl">소요시간</div><div class="val">약 20분</div></div>
+      <div class="tr-detail"><div class="lbl">요금</div><div class="val">510엔</div></div>
+      <div class="tr-detail"><div class="lbl"></div><div class="val"></div></div>
+    </div>
+  </div>
+  <div class="tr-card">
+    <div class="tr-route"><span class="tr-from">후쿠야마</span><span class="tr-arrow">↔</span><span class="tr-to">도모노우라</span><span class="tr-badge">버스</span></div>
+    <div class="tr-details">
+      <div class="tr-detail"><div class="lbl">소요시간</div><div class="val">약 40분</div></div>
+      <div class="tr-detail"><div class="lbl">요금</div><div class="val">670엔</div></div>
+      <div class="tr-detail"><div class="lbl">승강장</div><div class="val">후쿠야마역 5번</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 맛집 ===== -->
+<div class="sec" id="sec-food">
+  <div class="sec-title"><span class="icon">🍣</span> 지역별 맛집 & 방문 기록</div>
+  <div style="font-size:11px;color:var(--muted);margin-bottom:14px;background:#f8f7f4;padding:8px 12px;border-radius:8px;line-height:1.6;">
+    ✅ 먹은 곳에 체크 · ⭐ 별점 · 📝 한줄 메모를 남겨보세요 (자동 저장)
+  </div>
+  <div id="food-list"></div>
+  <div style="background:#f8f7f4;border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.8;color:#5a4e3a;margin-top:8px;">
+    <strong style="color:var(--ink);">🐟 회 마니아 추천 순위</strong><br>
+    1위 미야지마 료칸 카이세키 — 세토내해 제철 풀코스<br>
+    2위 도모노우라 도미회 — 싱싱한 활어회<br>
+    3위 구레 이자카야 문어·시라스 — 저렴하고 신선<br>
+    4위 후쿠야마 갈치회 — 한국에서 못 먹는 별미
+  </div>
+</div>
+
+<!-- ===== 예산 ===== -->
+<div class="sec" id="sec-budget">
+  <div class="sec-title"><span class="icon">💴</span> 여행 경비 관리</div>
+
+  <!-- 환율 계산기 -->
+  <div class="exchange-card">
+    <div class="exchange-title">💱 환율 계산기
+      <button class="rate-edit-btn" id="rate-edit-btn">환율 수정</button>
+    </div>
+    <div id="rate-edit-row" style="display:none;margin-bottom:10px;">
+      <div class="exchange-row">
+        <label style="width:70px;font-size:11px;color:var(--muted);">1엔 =</label>
+        <input class="exchange-input" type="number" id="rate-input" style="font-size:13px;" placeholder="9.50">
+        <span style="font-size:12px;color:var(--muted);margin-left:4px;">원</span>
+      </div>
+    </div>
+    <div class="exchange-row">
+      <label>￥</label>
+      <input class="exchange-input" type="number" id="yen-input" placeholder="0">
+    </div>
+    <div class="exchange-row">
+      <label>₩</label>
+      <input class="exchange-input" type="number" id="won-input" placeholder="0">
+    </div>
+    <div class="exchange-rate-row">
+      <span>현재 환율</span>
+      <span class="exchange-rate-val" id="rate-display">1엔 = 9.50원</span>
+    </div>
+  </div>
+
+  <!-- 총계 카드 -->
+  <div class="budget-top">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+      <div>
+        <div class="lbl">총 지출 (고정+현지)</div>
+        <div class="budget-total" id="used-total">0 <sub>원</sub></div>
+      </div>
+      <div style="text-align:right;">
+        <div class="lbl">남은 예산</div>
+        <div style="font-size:1.1rem;font-weight:700;color:#fff;" id="remain-amt">-</div>
+      </div>
+    </div>
+    <div class="budget-bar"><div class="budget-bar-fill" id="budget-bar" style="width:0%"></div></div>
+    <div class="budget-used-lbl" id="budget-used-lbl">로딩중...</div>
+    <div class="budget-goal-row">
+      <span class="lbl2">목표 예산</span>
+      <input class="budget-goal-input" type="number" id="budget-goal" value="1300000">
+      <span style="font-size:11px;color:rgba(255,255,255,0.5);">원</span>
+    </div>
+  </div>
+
+  <!-- 고정 비용 -->
+  <div style="background:#fff;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;overflow:hidden;">
+    <div style="padding:10px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:13px;font-weight:700;color:var(--ink);">고정 비용 (확정)</span>
+      <span style="font-size:12px;font-weight:700;color:var(--accent);" id="fixed-sum">0원</span>
+    </div>
+    <div id="fixed-items"></div>
+    <div style="padding:8px 14px;">
+      <button class="add-btn" id="add-fixed-btn">+ 고정 비용 추가</button>
+    </div>
+  </div>
+
+  <!-- 일별 지출 -->
+  <div id="day-budgets"></div>
+
+  <!-- 총합 -->
+  <div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px;margin-top:4px;">
+    <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+      <span style="font-size:12px;color:var(--muted);">고정 비용</span>
+      <span style="font-size:12px;font-weight:600;color:var(--ink);" id="sum-fixed">0원</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+      <span style="font-size:12px;color:var(--muted);">현지 지출 합계</span>
+      <span style="font-size:12px;font-weight:600;color:var(--ink);" id="sum-local">0원</span>
+    </div>
+    <div style="height:1px;background:var(--border);margin-bottom:10px;"></div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;">
+      <span style="font-size:14px;font-weight:700;color:var(--ink);">총 지출</span>
+      <span style="font-family:'Noto Serif KR',serif;font-size:1.6rem;font-weight:700;color:var(--accent);" id="grand-total">0원</span>
+    </div>
+    <div style="font-size:11px;color:var(--muted);margin-top:4px;" id="remain-msg">-</div>
+  </div>
+</div>
+
+<!-- ===== 메모 ===== -->
+<div class="sec" id="sec-memo">
+  <div class="sec-title"><span class="icon">📝</span> 여행 메모 & 체크리스트</div>
+
+  <!-- 여행 날짜 설정 -->
+  <div style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px;">
+    <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:10px;">📅 여행 날짜 설정</div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <label style="font-size:12px;color:var(--muted);">출발일</label>
+      <input type="date" id="travel-date" style="border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:12px;font-family:'Noto Sans KR',sans-serif;color:var(--ink);background:#faf9f6;outline:none;">
+      <span style="font-size:12px;color:var(--muted);">설정하면 D-Day가 업데이트돼요</span>
+    </div>
+  </div>
+
+  <!-- 자유 메모 -->
+  <div class="memo-card">
+    <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:8px;">📝 자유 메모</div>
+    <textarea id="free-memo" placeholder="준비물, 예약 정보, 꿀팁 등 자유롭게 적어보세요..."></textarea>
+  </div>
+
+  <!-- 짐 체크리스트 -->
+  <div class="checklist-card">
+    <div class="checklist-head">
+      🧳 짐 체크리스트
+      <span id="check-progress">0/0 완료</span>
+    </div>
+    <div id="checklist-items"></div>
+    <div class="check-add-row">
+      <input type="text" id="check-input" placeholder="항목 추가 후 Enter">
+    </div>
+  </div>
+</div>
+
+<!-- Save Toast -->
+<div class="save-toast" id="save-toast">💾 저장됨</div>
+
+<script>
+// ═══════════════════════════════════════
+// STORAGE HELPERS (인메모리 + localStorage fallback)
+// ═══════════════════════════════════════
+const STORE_KEY = 'hiroshima_v2';
+let _memState = {};
+
+function loadState() {
+  // 먼저 메모리에서
+  if (Object.keys(_memState).length > 0) return JSON.parse(JSON.stringify(_memState));
+  // localStorage fallback
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) { _memState = JSON.parse(raw); return JSON.parse(JSON.stringify(_memState)); }
+  } catch(e) {}
+  return {};
+}
+
+function saveState(data) {
+  _memState = { ..._memState, ...data };
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(_memState)); } catch(e) {}
+  showToast();
+}
+
+let toastTimer;
+function showToast() {
+  const t = document.getElementById('save-toast');
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 1500);
+}
+
+// ═══════════════════════════════════════
+// NAV
+// ═══════════════════════════════════════
+function show(id, btn) {
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('sec-'+id).classList.add('on');
+  if(btn) btn.classList.add('on');
+  window.scrollTo({top:document.querySelector('nav').offsetTop, behavior:'smooth'});
+}
+
+// ═══════════════════════════════════════
+// D-DAY
+// ═══════════════════════════════════════
+function updateDDay(dateStr) {
+  if(!dateStr) return;
+  const target = new Date(dateStr);
+  const today = new Date();
+  today.setHours(0,0,0,0); target.setHours(0,0,0,0);
+  const diff = Math.round((target-today)/(1000*60*60*24));
+  const el = document.getElementById('dday-num');
+  const badge = document.getElementById('dday-badge');
+  if(diff > 0) { el.textContent = 'D-'+diff; badge.querySelector('.dday-lbl').textContent = '여행까지'; }
+  else if(diff === 0) { el.textContent = 'D-Day'; badge.querySelector('.dday-lbl').textContent = '오늘 출발!'; }
+  else { el.textContent = 'D+'+Math.abs(diff); badge.querySelector('.dday-lbl').textContent = '여행 중/완료'; }
+}
+
+function saveTravelDate() {
+  const v = document.getElementById('travel-date').value;
+  saveState({travelDate: v});
+  updateDDay(v);
+}
+
+// ═══════════════════════════════════════
+// EXCHANGE
+// ═══════════════════════════════════════
+let exchangeRate = 9.50;
+
+function loadExchangeRate() {
+  const s = loadState();
+  if(s.exchangeRate) {
+    exchangeRate = s.exchangeRate;
+    document.getElementById('rate-input').value = exchangeRate;
+    document.getElementById('rate-display').textContent = '1엔 = '+exchangeRate.toFixed(2)+'원';
+  }
+}
+
+function toggleRateEdit() {
+  const row = document.getElementById('rate-edit-row');
+  row.style.display = row.style.display==='none' ? 'block' : 'none';
+  if(row.style.display==='block') {
+    const rateInput = document.getElementById('rate-input');
+    rateInput.value = exchangeRate;
+    // 리스너 중복 방지: 기존 리스너 제거 후 재등록
+    rateInput.replaceWith(rateInput.cloneNode(true));
+    document.getElementById('rate-input').addEventListener('input', function() {
+      const v = parseFloat(this.value);
+      if(v > 0) {
+        exchangeRate = v;
+        document.getElementById('rate-display').textContent = '1엔 = '+v.toFixed(2)+'원';
+        saveState({exchangeRate: v});
+      }
+    });
+  }
+}
+
+function convertYenToWon() {
+  const yen = parseFloat(document.getElementById('yen-input').value)||0;
+  document.getElementById('won-input').value = Math.round(yen * exchangeRate) || '';
+}
+function convertWonToYen() {
+  const won = parseFloat(document.getElementById('won-input').value)||0;
+  document.getElementById('yen-input').value = Math.round(won / exchangeRate) || '';
+}
+
+// ═══════════════════════════════════════
+// FOOD
+// ═══════════════════════════════════════
+const FOOD_DATA = [
+  {day:'Day 1 · 히로시마', items:[
+    {id:'f1', meal:'저녁', name:'히로시마식 오코노미야키', shop:'오코노미무라 빌딩 — 혼다야, 미소노', desc:'오사카와 다르게 소바면을 겹겹이 쌓는 스타일. 도착 첫날 가볍게 입문', price:'1,000~1,200엔', tag:'must', tagLabel:'필수'},
+  ]},
+  {day:'Day 2 · 미야지마', items:[
+    {id:'f2', meal:'점심', name:'굴구이 / 생굴', shop:'카키야 (かき屋), 히라세이', desc:'일본 3대 굴 산지. 눈앞에서 직화 구이. 크고 통통함', price:'500~800엔', tag:'sashimi', tagLabel:'회·해산물'},
+    {id:'f3', meal:'점심', name:'아나고메시 (붕장어 덮밥)', shop:'우에노 (うえの) — 줄 서는 집', desc:'세토내해산 붕장어 달콤짭짤 덮밥. 미야지마 명물. 도시락 포장 가능', price:'1,850엔~', tag:'must', tagLabel:'필수'},
+    {id:'f4', meal:'저녁', name:'료칸 카이세키 (해산물 코스)', shop:'숙박 료칸 2식 포함', desc:'세토내해 제철 생선회+찜+미소국 풀코스. 회 좋아하면 이게 하이라이트', price:'포함', tag:'sashimi', tagLabel:'회 코스'},
+  ]},
+  {day:'Day 3 · 구레', items:[
+    {id:'f5', meal:'점심', name:'해군 카레', shop:'하야시야, 구레 해군 카레 본점', desc:'구레 해군 레시피 원조. 시내 10여 곳 각자 레시피로 판매', price:'900~1,200엔', tag:'must', tagLabel:'필수'},
+    {id:'f6', meal:'저녁', name:'시라스·문어 이자카야', shop:'구레 항구 주변 이자카야', desc:'어항 도시라 신선한 잔멸치(시라스), 문어, 도미가 저렴', price:'~2,000엔', tag:'sashimi', tagLabel:'회·해산물'},
+  ]},
+  {day:'Day 4 · 오노미치', items:[
+    {id:'f7', meal:'점심', name:'오노미치 라멘', shop:'아사히 (朝日), 야마네코 (山猫)', desc:'세토내해 생선 육수 진한 간장 베이스 + 등 비계 토핑. 일본 3대 라멘', price:'800~900엔', tag:'must', tagLabel:'필수'},
+  ]},
+  {day:'Day 5 · 도모노우라', items:[
+    {id:'f8', meal:'점심', name:'도미회 / 타이메시 (도미밥)', shop:'도모노우라 항구 식당, 료칸 런치', desc:'도모노우라 앞바다 도미 특산. 활어 회 or 도미통째 솥밥. 회 마니아 이 여행 2순위', price:'1,500~2,500엔', tag:'sashimi', tagLabel:'활어회 ⭐'},
+  ]},
+  {day:'Day 5 · 후쿠야마', items:[
+    {id:'f9', meal:'저녁', name:'갈치회 (타치우오)', shop:'후쿠야마역 주변 이자카야', desc:'후쿠야마 앞바다 갈치 특산. 담백하고 부드러운 회. 한국에서 못 먹는 별미', price:'~2,000엔', tag:'sashimi', tagLabel:'별미 추천'},
+  ]},
+];
+
+function renderFood() {
+  const s = loadState();
+  const foodState = s.food || {};
+  const container = document.getElementById('food-list');
+  container.innerHTML = '';
+
+  FOOD_DATA.forEach(group => {
+    const dayDiv = document.createElement('div');
+    dayDiv.className = 'food-day';
+    let html = `<div class="food-day-title">${group.day}</div>`;
+
+    group.items.forEach(item => {
+      const fs = foodState[item.id] || {visited:false, rating:0, memo:''};
+      const stars = [1,2,3,4,5].map(i =>
+        `<button class="star-btn ${fs.rating>=i?'on':''}" data-food-rating="${item.id}" data-star="${i}">${fs.rating>=i?'★':'☆'}</button>`
+      ).join('');
+      html += `
+        <div class="food-card" id="fc-${item.id}">
+          <div class="food-card-top">
+            <div class="food-meal">${item.meal}</div>
+            <div class="food-info">
+              <div class="food-name">${item.name}</div>
+              <div class="food-shop">${item.shop}</div>
+              <div class="food-desc">${item.desc}</div>
+              <span class="food-tag ${item.tag}">${item.tagLabel}</span>
+            </div>
+            <div class="food-price">${item.price}</div>
+          </div>
+          <div class="food-visited-bar">
+            <label class="visit-toggle ${fs.visited?'visited':''}" id="vt-${item.id}" data-food-visit="${item.id}">
+              <div class="visit-check">${fs.visited?'✓':''}</div>
+              <span>${fs.visited?'방문했어요':'방문 전'}</span>
+            </label>
+            <div class="food-rating" id="stars-${item.id}">${stars}</div>
+            <input class="food-memo-input" type="text" placeholder="한줄 메모..." value="${fs.memo||''}"
+              data-food-memo="${item.id}" id="fmemo-${item.id}">
+          </div>
+        </div>`;
+    });
+
+    dayDiv.innerHTML = html;
+    container.appendChild(dayDiv);
+  });
+}
+
+function toggleVisit(id) {
+  const s = loadState();
+  const food = s.food || {};
+  food[id] = food[id] || {};
+  food[id].visited = !food[id].visited;
+  saveState({food});
+  renderFood();
+}
+
+function setRating(id, val) {
+  const s = loadState();
+  const food = s.food || {};
+  food[id] = food[id] || {};
+  food[id].rating = val;
+  saveState({food});
+  renderFood();
+}
+
+function saveFoodMemo(id, val) {
+  const s = loadState();
+  const food = s.food || {};
+  food[id] = food[id] || {};
+  food[id].memo = val;
+  saveState({food});
+}
+
+// ═══════════════════════════════════════
+// BUDGET
+// ═══════════════════════════════════════
+let fixedIdCounter = 100;
+let itemIdCounter = 1000;
+
+const DAY_TEMPLATES = [
+  { id:'depart', tag:'출국일', label:'교통·공항',
+    defaultItems:[{type:'spend',desc:'교통 (KTX+무궁화 왕복)',amt:46000},{type:'spend',desc:'리무진버스',amt:13000}] },
+  { id:'d1', tag:'Day 1', label:'히로시마',
+    defaultItems:[{type:'spend',desc:'노면전차 1일권',amt:7600},{type:'spend',desc:'평화자료관',amt:1900},{type:'spend',desc:'저녁 오코노미야키',amt:11400},{type:'spend',desc:'호텔',amt:61750}] },
+  { id:'d2', tag:'Day 2', label:'미야지마',
+    defaultItems:[{type:'spend',desc:'JR+페리',amt:5795},{type:'spend',desc:'신사 입장',amt:2850},{type:'spend',desc:'로프웨이',amt:17100},{type:'spend',desc:'점심',amt:14250},{type:'spend',desc:'료칸 (2식 포함)',amt:76000}] },
+  { id:'d3', tag:'Day 3', label:'구레·오쿠노시마·다케하라',
+    defaultItems:[{type:'spend',desc:'야마토 박물관',amt:7600},{type:'spend',desc:'해군 카레 점심',amt:10450},{type:'spend',desc:'JR+페리 (오쿠노시마)',amt:5985},{type:'spend',desc:'저녁+숙소',amt:57000}] },
+  { id:'d4', tag:'Day 4', label:'다케하라·오노미치',
+    defaultItems:[{type:'spend',desc:'JR (다케하라→오노미치)',amt:8170},{type:'spend',desc:'로프웨이',amt:4750},{type:'spend',desc:'점심 라멘',amt:8550},{type:'spend',desc:'게스트하우스',amt:38000}] },
+  { id:'d5', tag:'Day 5', label:'오노미치·도모노우라·후쿠야마', defaultItems:[] },
+  { id:'d6', tag:'Day 6', label:'후쿠야마·귀국', defaultItems:[] },
+];
+
+let dayData = [];
+let fixedItems = [];
+
+function initBudgetData() {
+  const s = loadState();
+
+  // fixed items
+  if(s.fixedItems) {
+    fixedItems = s.fixedItems;
+    fixedIdCounter = Math.max(fixedIdCounter, ...fixedItems.map(f=>parseInt(f.id.replace('f',''))+1));
+  } else {
+    fixedItems = [
+      {id:'f1', icon:'✈', name:'비행기 (왕복)', amt:264800},
+      {id:'f2', icon:'🚆', name:'동대구↔대전 KTX (왕복)', amt:40000},
+      {id:'f3', icon:'🚂', name:'대전↔청주공항 무궁화 (왕복)', amt:6000},
+    ];
+  }
+
+  // day data
+  if(s.dayData) {
+    dayData = s.dayData;
+    itemIdCounter = Math.max(itemIdCounter, ...dayData.flatMap(d=>d.items.map(i=>parseInt(i.id.replace('item',''))+1)), itemIdCounter);
+  } else {
+    dayData = DAY_TEMPLATES.map(t => ({
+      id: t.id, tag: t.tag, label: t.label,
+      items: t.defaultItems.map(p => ({id:'item'+(itemIdCounter++), type:p.type, desc:p.desc, amt:p.amt}))
+    }));
+  }
+
+  // budget goal
+  if(s.budgetGoal) document.getElementById('budget-goal').value = s.budgetGoal;
+}
+
+function saveBudgetGoal() {
+  saveState({budgetGoal: parseInt(document.getElementById('budget-goal').value)||1300000});
+  recalc();
+}
+
+function persistBudget() {
+  saveState({fixedItems, dayData});
+  recalc();
+}
+
+/* ── Fixed items ── */
+function renderFixedItems() {
+  const container = document.getElementById('fixed-items');
+  container.innerHTML = fixedItems.map(f => `
+    <div class="fixed-row" data-id="${f.id}">
+      <div class="fixed-left">
+        <span class="fixed-icon">${f.icon||'📌'}</span>
+        <input type="text" class="fixed-name-input" value="${f.name}" placeholder="항목명"
+          style="border:none;background:transparent;font-size:12px;font-family:'Noto Sans KR',sans-serif;color:var(--ink);outline:none;width:150px;"
+          data-fixed-name="${f.id}">
+      </div>
+      <div class="fixed-right">
+        <input class="fixed-input" type="number" value="${f.amt}" data-fixed-amt="${f.id}">
+        <button class="del-btn" data-del-fixed="${f.id}">×</button>
+      </div>
+    </div>`).join('');
+}
+
+function updateFixedName(id, val) {
+  const f = fixedItems.find(x=>x.id===id);
+  if(f) { f.name=val; persistBudget(); }
+}
+function updateFixedAmt(id, val) {
+  const f = fixedItems.find(x=>x.id===id);
+  if(f) { f.amt=parseInt(val)||0; persistBudget(); }
+}
+function delFixed(id) {
+  fixedItems = fixedItems.filter(x=>x.id!==id);
+  renderFixedItems(); persistBudget();
+}
+function addFixed() {
+  const id = 'f'+(fixedIdCounter++);
+  fixedItems.push({id, icon:'📌', name:'', amt:0});
+  renderFixedItems(); persistBudget();
+  setTimeout(()=>{
+    const inputs = document.querySelectorAll('.fixed-name-input');
+    if(inputs.length) inputs[inputs.length-1].focus();
+  },50);
+}
+function getFixed() { return fixedItems.reduce((s,f)=>s+f.amt,0); }
+
+/* ── Day items ── */
+function getDayTotal(dayId) {
+  const d = dayData.find(x=>x.id===dayId);
+  if(!d) return 0;
+  return d.items.reduce((s,it)=>{
+    if(it.type==='memo') return s;
+    const el = document.getElementById('amt-'+it.id);
+    const v = el ? parseInt(el.value)||0 : it.amt;
+    return it.type==='save' ? s-v : s+v;
+  },0);
+}
+
+function renderDay(d) {
+  const container = document.getElementById('day-budgets');
+  let existing = document.getElementById('dcard-'+d.id);
+  const total = getDayTotal(d.id);
+
+  const itemsHtml = d.items.map(it => {
+    const sign = it.type==='spend'?'+':(it.type==='save'?'−':'📝');
+    const signCls = it.type==='spend'?'sign-plus':(it.type==='save'?'sign-minus':'');
+    const typeCls = `type-${it.type}`;
+    const typeLabel = it.type==='spend'?'지출':(it.type==='save'?'절약':'메모');
+    return `
+      <div class="item-row" id="row-${it.id}">
+        <span class="item-type ${typeCls}">${typeLabel}</span>
+        <div class="item-desc"><input type="text" placeholder="내용 입력" value="${it.desc}"
+          data-item-desc="${d.id}|${it.id}"></div>
+        <div class="item-amt" ${it.type==='memo'?'style="visibility:hidden"':''}>
+          <span class="item-sign ${signCls}">${sign}</span>
+          <input type="number" id="amt-${it.id}" value="${it.type!=='memo'?it.amt:0}"
+            data-item-amt="${d.id}|${it.id}" placeholder="0">
+        </div>
+        <button class="del-btn" data-del-item="${d.id}|${it.id}">×</button>
+      </div>`;
+  }).join('');
+
+  const html = `
+    <div class="day-bcard" id="dcard-${d.id}">
+      <div class="day-bcard-head" id="dhead-${d.id}" data-toggle-day="${d.id}">
+        <div class="left">
+          <span class="day-dtag">${d.tag}</span>
+          <span class="day-dlabel">${d.label}</span>
+        </div>
+        <span class="day-dtotal" id="dtotal-${d.id}">${total<0?'-':'+'}${fmt(Math.abs(total))}</span>
+      </div>
+      <div class="day-bbody" id="dbody-${d.id}">
+        <div id="items-${d.id}">${itemsHtml}</div>
+        <div class="item-add-row">
+          <button class="item-add-btn spend" data-add-item="${d.id}|spend">+ 지출</button>
+          <button class="item-add-btn save" data-add-item="${d.id}|save">✓ 절약</button>
+          <button class="item-add-btn memo-btn" data-add-item="${d.id}|memo">📝 메모</button>
+        </div>
+      </div>
+    </div>`;
+
+  if(existing) {
+    const wasOpen = document.getElementById('dbody-'+d.id)?.classList.contains('open');
+    existing.outerHTML = html;
+    if(wasOpen) {
+      document.getElementById('dbody-'+d.id).classList.add('open');
+      document.getElementById('dhead-'+d.id).classList.add('open');
+    }
+  } else {
+    container.insertAdjacentHTML('beforeend', html);
+  }
+}
+
+function toggleDay(id) {
+  document.getElementById('dbody-'+id).classList.toggle('open');
+  document.getElementById('dhead-'+id).classList.toggle('open');
+}
+
+function updateItemDesc(dayId, itemId, val) {
+  const d = dayData.find(x=>x.id===dayId);
+  const it = d?.items.find(x=>x.id===itemId);
+  if(it) { it.desc=val; persistBudget(); }
+}
+function updateItemAmt(dayId, itemId, val) {
+  const d = dayData.find(x=>x.id===dayId);
+  const it = d?.items.find(x=>x.id===itemId);
+  if(it) { it.amt=parseInt(val)||0; persistBudget(); }
+}
+
+function addItem(dayId, type) {
+  const d = dayData.find(x=>x.id===dayId);
+  const newId = 'item'+(itemIdCounter++);
+  d.items.push({id:newId, type, desc:'', amt:0});
+  renderDay(d);
+  document.getElementById('dbody-'+dayId).classList.add('open');
+  document.getElementById('dhead-'+dayId).classList.add('open');
+  setTimeout(()=>{ document.querySelector(`#row-${newId} .item-desc input`)?.focus(); },50);
+  persistBudget();
+}
+
+function delItem(dayId, itemId) {
+  const d = dayData.find(x=>x.id===dayId);
+  d.items = d.items.filter(x=>x.id!==itemId);
+  renderDay(d);
+  document.getElementById('dbody-'+dayId).classList.add('open');
+  document.getElementById('dhead-'+dayId).classList.add('open');
+  persistBudget();
+}
+
+/* ── Recalc ── */
+function fmt(n) { return n.toLocaleString('ko-KR')+'원'; }
+
+function recalc() {
+  const BUDGET = parseInt(document.getElementById('budget-goal').value)||1300000;
+  const fixedSum = getFixed();
+  const localSum = dayData.reduce((s,d)=>s+getDayTotal(d.id),0);
+  const grand = fixedSum + localSum;
+  const remain = BUDGET - grand;
+  const pct = Math.min(100, Math.max(0, Math.round((grand/BUDGET)*100)));
+
+  document.getElementById('used-total').innerHTML = fmt(grand)+' <sub>원</sub>';
+  document.getElementById('remain-amt').textContent = remain>=0 ? fmt(remain) : '초과 '+fmt(Math.abs(remain));
+  document.getElementById('budget-bar').style.width = pct+'%';
+  document.getElementById('budget-bar').style.background = pct>90?'#d04040':pct>70?'#d09020':'#c17f3e';
+  document.getElementById('budget-used-lbl').textContent = `예산 ${BUDGET.toLocaleString('ko-KR')}원 기준 — ${pct}% 사용`;
+  document.getElementById('fixed-sum').textContent = fmt(fixedSum);
+  document.getElementById('sum-fixed').textContent = fmt(fixedSum);
+  document.getElementById('sum-local').textContent = (localSum<0?'-':'')+fmt(Math.abs(localSum));
+  document.getElementById('grand-total').textContent = fmt(grand);
+  document.getElementById('remain-msg').textContent = remain>=0 ? `남은 예산: ${fmt(remain)}` : `⚠️ 예산 초과: ${fmt(Math.abs(remain))}`;
+  document.getElementById('remain-msg').style.color = remain<0 ? '#d04040' : 'var(--muted)';
+  document.getElementById('hero-total').innerHTML = fmt(grand)+' <span>원</span>';
+
+  dayData.forEach(d => {
+    const total = getDayTotal(d.id);
+    const el = document.getElementById('dtotal-'+d.id);
+    if(el) el.textContent = (total<0?'-':'+')+fmt(Math.abs(total));
+  });
+}
+
+// ═══════════════════════════════════════
+// MEMO & CHECKLIST
+// ═══════════════════════════════════════
+function saveMemo() {
+  saveState({freeMemo: document.getElementById('free-memo').value});
+}
+
+const DEFAULT_CHECKS = [
+  '여권 (유효기간 6개월 이상)','항공권 e-티켓 출력/저장','여행자 보험 가입',
+  'JR 패스 구매 (필요시)','엔화 환전','호텔/숙소 예약 확인서',
+  '국제 로밍 or 포켓와이파이','충전기 & 멀티어댑터','상비약 (소화제, 지사제)',
+  '카메라 & 배터리','편한 신발','얇은 겉옷',
+];
+
+function renderChecklist() {
+  const s = loadState();
+  const checks = s.checks || {};
+  const customItems = s.customChecks || [];
+  const allItems = [...DEFAULT_CHECKS.map((t,i)=>({id:'dc'+i,text:t})), ...customItems];
+  const done = allItems.filter(i=>checks[i.id]).length;
+
+  document.getElementById('check-progress').textContent = `${done}/${allItems.length} 완료`;
+
+  const container = document.getElementById('checklist-items');
+  container.innerHTML = allItems.map(item => `
+    <div class="check-item ${checks[item.id]?'done':''}" id="ci-${item.id}" data-toggle-check="${item.id}">
+      <div class="check-box">${checks[item.id]?'✓':''}</div>
+      <span class="check-text">${item.text}</span>
+      ${item.id.startsWith('cc') ? `<button class="del-btn" data-del-check="${item.id}">×</button>` : ''}
+    </div>`).join('');
+}
+
+function toggleCheck(id) {
+  const s = loadState();
+  const checks = s.checks || {};
+  checks[id] = !checks[id];
+  saveState({checks});
+  renderChecklist();
+}
+
+function addCheckItem() {
+  const inp = document.getElementById('check-input');
+  const text = inp.value.trim();
+  if(!text) return;
+  const s = loadState();
+  const custom = s.customChecks || [];
+  const newId = 'cc'+(Date.now());
+  custom.push({id:newId, text});
+  saveState({customChecks: custom});
+  inp.value = '';
+  renderChecklist();
+}
+
+function delCustomCheck(id) {
+  const s = loadState();
+  const custom = (s.customChecks||[]).filter(x=>x.id!==id);
+  const checks = s.checks||{};
+  delete checks[id];
+  saveState({customChecks:custom, checks});
+  renderChecklist();
+}
+
+// ═══════════════════════════════════════
+// PWA
+// ═══════════════════════════════════════
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const banner = document.getElementById('install-banner');
+  const s = loadState();
+  if(!s.installDismissed) banner.style.display = 'flex';
+});
+
+document.getElementById('install-btn').addEventListener('click', async () => {
+  if(deferredPrompt) {
+    deferredPrompt.prompt();
+    const {outcome} = await deferredPrompt.userChoice;
+    if(outcome==='accepted') {
+      document.getElementById('install-banner').style.display='none';
+      saveState({installDismissed:true});
+    }
+    deferredPrompt = null;
+  }
+});
+
+document.querySelector('.install-close') && document.querySelector('.install-close').addEventListener('click', ()=>{
+  saveState({installDismissed:true});
+});
+
+// ═══════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════
+(function init() {
+  const s = loadState();
+
+  // Travel date
+  if(s.travelDate) {
+    document.getElementById('travel-date').value = s.travelDate;
+    updateDDay(s.travelDate);
+  }
+
+  // Exchange rate
+  loadExchangeRate();
+
+  // Free memo
+  if(s.freeMemo) document.getElementById('free-memo').value = s.freeMemo;
+
+  // Checklist
+  renderChecklist();
+
+  // Food
+  renderFood();
+
+  // Budget
+  initBudgetData();
+  renderFixedItems();
+  dayData.forEach(d => renderDay(d));
+  recalc();
+
+  // ── 이벤트 리스너 (인라인 onclick 대체) ──
+
+  // NAV 탭 전환
+  document.getElementById('main-nav').addEventListener('click', function(e) {
+    const btn = e.target.closest('[data-sec]');
+    if (!btn) return;
+    show(btn.dataset.sec, btn);
+  });
+
+  // install-close
+  const icBtn = document.getElementById('install-close-btn');
+  if (icBtn) icBtn.addEventListener('click', () => {
+    document.getElementById('install-banner').style.display = 'none';
+    saveState({installDismissed: true});
+  });
+
+  // 환율 수정 버튼
+  const rateBtn = document.getElementById('rate-edit-btn');
+  if (rateBtn) rateBtn.addEventListener('click', toggleRateEdit);
+
+  // 환율 입력
+  document.getElementById('yen-input').addEventListener('input', convertYenToWon);
+  document.getElementById('won-input').addEventListener('input', convertWonToYen);
+
+  // 목표 예산
+  document.getElementById('budget-goal').addEventListener('input', saveBudgetGoal);
+
+  // 고정비용 추가
+  const addFixedBtn = document.getElementById('add-fixed-btn');
+  if (addFixedBtn) addFixedBtn.addEventListener('click', addFixed);
+
+  // 여행 날짜
+  document.getElementById('travel-date').addEventListener('change', saveTravelDate);
+
+  // 자유 메모
+  document.getElementById('free-memo').addEventListener('input', saveMemo);
+
+  // 체크리스트 Enter
+  document.getElementById('check-input').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') addCheckItem();
+  });
+
+  // ── 동적 컨텐츠 이벤트 위임 ──
+
+  // 맛집: 방문토글, 별점, 메모
+  document.getElementById('food-list').addEventListener('click', function(e) {
+    const visitEl = e.target.closest('[data-food-visit]');
+    if (visitEl) { toggleVisit(visitEl.dataset.foodVisit); return; }
+    const starEl = e.target.closest('[data-food-rating]');
+    if (starEl) { setRating(starEl.dataset.foodRating, parseInt(starEl.dataset.star)); return; }
+  });
+  document.getElementById('food-list').addEventListener('input', function(e) {
+    const memoEl = e.target.closest('[data-food-memo]');
+    if (memoEl) saveFoodMemo(memoEl.dataset.foodMemo, memoEl.value);
+  });
+
+  // 고정비용: 이름수정, 금액수정, 삭제
+  document.getElementById('fixed-items').addEventListener('input', function(e) {
+    const nameEl = e.target.closest('[data-fixed-name]');
+    if (nameEl) { updateFixedName(nameEl.dataset.fixedName, nameEl.value); return; }
+    const amtEl = e.target.closest('[data-fixed-amt]');
+    if (amtEl) { updateFixedAmt(amtEl.dataset.fixedAmt, amtEl.value); return; }
+  });
+  document.getElementById('fixed-items').addEventListener('click', function(e) {
+    const delEl = e.target.closest('[data-del-fixed]');
+    if (delEl) delFixed(delEl.dataset.delFixed);
+  });
+
+  // 일별예산: 토글, 추가, 삭제, 수정
+  document.getElementById('day-budgets').addEventListener('click', function(e) {
+    const toggleEl = e.target.closest('[data-toggle-day]');
+    if (toggleEl) { toggleDay(toggleEl.dataset.toggleDay); return; }
+    const addEl = e.target.closest('[data-add-item]');
+    if (addEl) { const [dayId, type] = addEl.dataset.addItem.split('|'); addItem(dayId, type); return; }
+    const delEl = e.target.closest('[data-del-item]');
+    if (delEl) { const [dayId, itemId] = delEl.dataset.delItem.split('|'); delItem(dayId, itemId); return; }
+  });
+  document.getElementById('day-budgets').addEventListener('input', function(e) {
+    const descEl = e.target.closest('[data-item-desc]');
+    if (descEl) { const [d,i] = descEl.dataset.itemDesc.split('|'); updateItemDesc(d,i,descEl.value); return; }
+    const amtEl = e.target.closest('[data-item-amt]');
+    if (amtEl) { const [d,i] = amtEl.dataset.itemAmt.split('|'); updateItemAmt(d,i,amtEl.value); return; }
+  });
+
+  // 체크리스트: 토글, 삭제
+  document.getElementById('checklist-items').addEventListener('click', function(e) {
+    const delEl = e.target.closest('[data-del-check]');
+    if (delEl) { e.stopPropagation(); delCustomCheck(delEl.dataset.delCheck); return; }
+    const toggleEl = e.target.closest('[data-toggle-check]');
+    if (toggleEl) toggleCheck(toggleEl.dataset.toggleCheck);
+  });
+})();
+</script>
+</body>
+</html>
